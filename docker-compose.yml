@@ -1,0 +1,55 @@
+services:
+  postgres:
+    # Includes the Asia/Calcutta timezone alias used by some Windows JVMs.
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: ${ROOM_DB_NAME:-room_db}
+      POSTGRES_USER: ${ROOM_DB_USER:-room_user}
+      POSTGRES_PASSWORD: ${ROOM_DB_PASSWORD:?Set ROOM_DB_PASSWORD in the environment or root .env file}
+    ports:
+      - "127.0.0.1:${ROOM_DB_PORT:-5432}:5432"
+    volumes:
+      - room_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  pgadmin:
+    image: dpage/pgadmin4:9.20.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in the environment or root .env file}
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    configs:
+      - source: pgadmin_servers
+        target: /pgadmin4/servers.json
+
+configs:
+  pgadmin_servers:
+    content: |
+      {
+        "Servers": {
+          "1": {
+            "Name": "Room Service",
+            "Group": "Servers",
+            "Host": "postgres",
+            "Port": 5432,
+            "MaintenanceDB": "${ROOM_DB_NAME:-room_db}",
+            "Username": "${ROOM_DB_USER:-room_user}",
+            "SSLMode": "prefer"
+          }
+        }
+      }
+
+volumes:
+  room_postgres_data:
+  pgadmin_data:
