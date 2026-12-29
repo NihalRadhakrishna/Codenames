@@ -40,7 +40,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/v1/session", "/api/v1/session/**").permitAll()
                 .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
-                .requestMatchers("/api/v1/rooms", "/api/v1/rooms/**").hasRole("GUEST")
+                .requestMatchers("/api/v1/room", "/api/v1/room/**").hasRole("GUEST")
+                .requestMatchers("/ws", "/ws/**").hasRole("GUEST")
                 .anyRequest().authenticated()
             )
 
@@ -77,6 +78,7 @@ public class SecurityConfig {
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", configuration);
+        source.registerCorsConfiguration("/ws", configuration);
         return source;
     }
 }

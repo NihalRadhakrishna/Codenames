@@ -18,7 +18,7 @@ import com.codenames.room_service.session.GuestSession;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/rooms")
+@RequestMapping("/api/v1/room")
 public class RoomController {
     private final RoomService roomService;
     private final GuestSessionService guestSessionService;

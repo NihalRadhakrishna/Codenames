@@ -2,17 +2,17 @@ import MenuItem from '../components/MenuItem'
 
 const gameModes = [
     {
-        id: 'player-room',
-        title: 'Player vs Player',
-        description: 'Play against friends 4v4 standard mode',
+        id: 'classic',
+        title: 'Classic',
+        description: 'Play with friends in 4v4 classic mode',
     },
     {
-        id: 'player-ai-room',
+        id: 'player-ai',
         title: 'Player vs AI',
         description: 'Play against AI',
     },
     {
-        id: 'ai-room',
+        id: 'ai-vs-ai',
         title: 'AI vs AI',
         description: 'Watch AI play against each other',
     },
